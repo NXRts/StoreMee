@@ -18,7 +18,7 @@ class CartController extends Controller
         $product = Product::findOrFail($request->product_id);
         $cart = session()->get('cart', []);
 
-        $quantity = $request->input('quantity', 1);
+        $quantity = (int) $request->input('quantity', 1);
 
         if (isset($cart[$product->id])) {
             $cart[$product->id]['quantity'] += $quantity;
@@ -32,6 +32,15 @@ class CartController extends Controller
         }
 
         session()->put('cart', $cart);
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => $product->name . ' berhasil ditambahkan ke keranjang!',
+                'cartCount' => count(session('cart', []))
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Produk berhasil ditambahkan ke keranjang!');
     }
 

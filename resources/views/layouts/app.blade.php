@@ -59,12 +59,14 @@
                         <svg class="w-6 h-6 transform group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         </svg>
-                        @php $cartCount = session('cart') ? count(session('cart')) : 0; @endphp
-                        @if($cartCount > 0)
-                            <span class="absolute -top-2 -right-2 bg-secondary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-bounce">
-                                {{ $cartCount }}
-                            </span>
-                        @endif
+                        <span id="cart-badge-container">
+                            @php $cartCount = session('cart') ? count(session('cart')) : 0; @endphp
+                            @if($cartCount > 0)
+                                <span class="absolute -top-2 -right-2 bg-secondary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-bounce">
+                                    {{ $cartCount }}
+                                </span>
+                            @endif
+                        </span>
                     </a>
                 </div>
             </div>
@@ -76,18 +78,89 @@
         @yield('content')
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 mt-12">
-        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-            <div class="md:flex md:items-center md:justify-between">
-                <div class="flex justify-center md:justify-start mb-4 md:mb-0">
+    <!-- Premium Footer -->
+    <footer class="bg-accent text-white mt-20 border-t border-accent/20">
+        <!-- Main Footer Links -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Column 1: Brand Info -->
+                <div class="space-y-6">
                     <a href="{{ route('home') }}" class="flex items-center gap-2">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                        <span class="font-bold text-xl text-accent">StoreMee</span>
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <span class="font-bold text-2xl tracking-tight text-white">StoreMee</span>
                     </a>
+                    <p class="text-neutral-300 text-sm leading-relaxed">
+                        StoreMee adalah destinasi fesyen pria premium terbaik yang dirancang untuk menunjang gaya modern, karismatik, dan berkelas Anda setiap hari.
+                    </p>
+                    <!-- Social Media Links -->
+                    <div class="flex items-center gap-3.5 pt-2">
+                        <a href="#" class="h-9 w-9 rounded-xl bg-white/10 hover:bg-primary text-neutral-200 hover:text-white flex items-center justify-center transition-all duration-300 hover:-translate-y-1" title="Instagram">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </a>
+                        <a href="#" class="h-9 w-9 rounded-xl bg-white/10 hover:bg-primary text-neutral-200 hover:text-white flex items-center justify-center transition-all duration-300 hover:-translate-y-1" title="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg>
+                        </a>
+                        <a href="#" class="h-9 w-9 rounded-xl bg-white/10 hover:bg-primary text-neutral-200 hover:text-white flex items-center justify-center transition-all duration-300 hover:-translate-y-1" title="TikTok">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.03 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.57-1.01V14c-.05 2.52-.92 5.07-2.76 6.84-1.92 1.89-4.71 2.7-7.39 2.2-2.73-.48-5.21-2.22-6.53-4.72-1.39-2.58-1.47-5.87-.24-8.52 1.19-2.61 3.73-4.57 6.6-4.99v4.13c-1.41.22-2.77 1.05-3.52 2.29-.82 1.34-.84 3.12-.04 4.5.79 1.41 2.37 2.33 3.99 2.27 1.64-.02 3.19-.94 3.86-2.45.54-1.18.57-2.54.55-3.83V.02z"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="text-center md:text-left text-gray-500 text-sm">
-                    &copy; {{ date('Y') }} StoreMee. All rights reserved. Men's Clothing Store.
+
+                <!-- Column 2: Quick Shop -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-extrabold uppercase tracking-widest text-primary">Kategori Pilihan</h4>
+                    <ul class="space-y-2.5 text-sm text-neutral-300">
+                        <li><a href="{{ route('products.index', ['category' => 'kaos']) }}" class="hover:text-primary transition-colors flex items-center gap-1.5">👕 Kaos Pria</a></li>
+                        <li><a href="{{ route('products.index', ['category' => 'kemeja']) }}" class="hover:text-primary transition-colors flex items-center gap-1.5">👔 Kemeja Kasual</a></li>
+                        <li><a href="{{ route('products.index', ['category' => 'celana']) }}" class="hover:text-primary transition-colors flex items-center gap-1.5">👖 Celana Panjang & Pendek</a></li>
+                        <li><a href="{{ route('products.index', ['category' => 'jaket']) }}" class="hover:text-primary transition-colors flex items-center gap-1.5">🧥 Jaket & Outerwear</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Help & Info -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-extrabold uppercase tracking-widest text-primary">Layanan Pelanggan</h4>
+                    <ul class="space-y-2.5 text-sm text-neutral-300">
+                        <li><a href="https://wa.me/6281234567890" target="_blank" class="hover:text-primary transition-colors flex items-center gap-1.5">💬 Hubungi Kami (WA)</a></li>
+                        <li><a href="{{ route('cart.index') }}" class="hover:text-primary transition-colors flex items-center gap-1.5">🛒 Cek Keranjang Belanja</a></li>
+                        <li><a href="{{ route('products.index') }}" class="hover:text-primary transition-colors flex items-center gap-1.5">⚡ Info Promo Gratis Ongkir</a></li>
+                        <li><a href="{{ route('admin.login') }}" target="_blank" class="hover:text-primary transition-colors flex items-center gap-1.5">🔑 Halaman Login Admin</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-extrabold uppercase tracking-widest text-primary">Informasi Toko</h4>
+                    <ul class="space-y-3 text-sm text-neutral-300">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>Surakarta, Jawa Tengah, Indonesia</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span>support@storemee.com</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Setiap Hari: 09:00 - 21:00 WIB</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Area -->
+        <div class="border-t border-white/10 bg-black/10 py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+                <div>
+                    &copy; {{ date('Y') }} <strong>StoreMee</strong>. All rights reserved. Dirancang dengan cinta untuk pakaian pria.
+                </div>
+                
+                <!-- Payment Partners / Trust Elements -->
+                <div class="flex items-center gap-3">
+                    <span class="px-2 py-1 bg-white/5 border border-white/10 rounded font-bold uppercase tracking-wider text-[9px] text-neutral-300">QRIS</span>
+                    <span class="px-2 py-1 bg-white/5 border border-white/10 rounded font-bold uppercase tracking-wider text-[9px] text-neutral-300">Transfer Bank</span>
+                    <span class="px-2 py-1 bg-white/5 border border-white/10 rounded font-bold uppercase tracking-wider text-[9px] text-neutral-300">WhatsApp Checkout</span>
                 </div>
             </div>
         </div>
@@ -100,5 +173,97 @@
         </svg>
     </a>
 
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-[999] flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <script>
+        // Global Add to Cart AJAX handler
+        document.addEventListener('submit', async function(e) {
+            const form = e.target;
+            if (form.getAttribute('data-ajax-cart') === 'true') {
+                e.preventDefault();
+                
+                const button = form.querySelector('button[type="submit"]');
+                if (button) {
+                    button.disabled = true;
+                    // Add subtle loading state inside the icon if present
+                    button.classList.add('opacity-50', 'scale-90');
+                }
+
+                try {
+                    const formData = new FormData(form);
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.success) {
+                            // Update badge
+                            const container = document.getElementById('cart-badge-container');
+                            if (container) {
+                                container.innerHTML = `
+                                    <span class="absolute -top-2 -right-2 bg-secondary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-bounce">
+                                        ${data.cartCount}
+                                    </span>
+                                `;
+                            }
+                            // Show premium toast
+                            showPremiumToast(data.message, 'success');
+                        }
+                    } else {
+                        showPremiumToast('Gagal menambahkan produk ke keranjang.', 'error');
+                    }
+                } catch (error) {
+                    console.error(error);
+                    showPremiumToast('Koneksi internet bermasalah.', 'error');
+                } finally {
+                    if (button) {
+                        button.disabled = false;
+                        button.classList.remove('opacity-50', 'scale-90');
+                    }
+                }
+            }
+        });
+
+        function showPremiumToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `flex items-center p-4 text-gray-800 bg-white rounded-2xl shadow-xl border-l-4 ${type === 'success' ? 'border-primary' : 'border-red-500'} pointer-events-auto transition-all duration-500 transform translate-y-10 opacity-0 max-w-sm w-full`;
+            
+            const iconBg = type === 'success' ? 'bg-primary' : 'bg-red-500';
+            const icon = type === 'success' 
+                ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`
+                : `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>`;
+
+            toast.innerHTML = `
+                <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-white ${iconBg} rounded-lg shadow-sm">
+                    ${icon}
+                </div>
+                <div class="ml-3 text-sm font-semibold">${message}</div>
+                <button type="button" onclick="this.parentElement.remove()" class="ml-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg p-1.5 inline-flex h-8 w-8"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            // Auto remove
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 500);
+            }, 4000);
+        }
+    </script>
 </body>
 </html>
