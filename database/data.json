@@ -1,0 +1,177 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Super Admin",
+            "email": "admin@storemee.com",
+            "password": "$2y$12$Xa.2hOX7BXL9Ed\/ECJRedOpcdEVl6n0\/5t\/2WkjCeeC7IenjZl9vm"
+        }
+    ],
+    "categories": [
+        {
+            "id": 1,
+            "name": "T-Shirt",
+            "slug": "t-shirt"
+        },
+        {
+            "id": 2,
+            "name": "Kemeja",
+            "slug": "kemeja"
+        },
+        {
+            "id": 3,
+            "name": "Jaket",
+            "slug": "jaket"
+        },
+        {
+            "id": 4,
+            "name": "Celana Panjang",
+            "slug": "celana-panjang"
+        }
+    ],
+    "products": [
+        {
+            "id": 1,
+            "category_id": 1,
+            "name": "Kaos Polos Cotton Combed 30s - Hitam",
+            "slug": "kaos-polos-cotton-combed-30s---hitam",
+            "description": "Kaos Polos Cotton Combed 30s - Hitam berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 55000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": false
+        },
+        {
+            "id": 2,
+            "category_id": 1,
+            "name": "Kaos Polos Putih Premium",
+            "slug": "kaos-polos-putih-premium",
+            "description": "Kaos Polos Putih Premium berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 65000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1581655353564-df123a1eb820?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": true
+        },
+        {
+            "id": 3,
+            "category_id": 1,
+            "name": "Oversized T-Shirt Streetwear",
+            "slug": "oversized-t-shirt-streetwear",
+            "description": "Oversized T-Shirt Streetwear berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 95000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+            "is_best_seller": false,
+            "is_new_arrival": true
+        },
+        {
+            "id": 4,
+            "category_id": 1,
+            "name": "Graphic Tee Vintage Style",
+            "slug": "graphic-tee-vintage-style",
+            "description": "Graphic Tee Vintage Style berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 85000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1576566588028-4147f3842f27?w=600&q=80",
+            "is_best_seller": false,
+            "is_new_arrival": false
+        },
+        {
+            "id": 5,
+            "category_id": 2,
+            "name": "Kemeja Flannel Pria Casual",
+            "slug": "kemeja-flannel-pria-casual",
+            "description": "Kemeja Flannel Pria Casual berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 150000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1598033129183-c4f50c736f10?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": false
+        },
+        {
+            "id": 6,
+            "category_id": 2,
+            "name": "Kemeja Oxford Putih Formal",
+            "slug": "kemeja-oxford-putih-formal",
+            "description": "Kemeja Oxford Putih Formal berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 185000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1602810318383-e386cc2a3ccf?w=600&q=80",
+            "is_best_seller": false,
+            "is_new_arrival": true
+        },
+        {
+            "id": 7,
+            "category_id": 2,
+            "name": "Kemeja Pantai Hawaiian",
+            "slug": "kemeja-pantai-hawaiian",
+            "description": "Kemeja Pantai Hawaiian berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 120000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1614676471928-2ed0ad1061a4?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": true
+        },
+        {
+            "id": 8,
+            "category_id": 3,
+            "name": "Jaket Denim Pria Klasik",
+            "slug": "jaket-denim-pria-klasik",
+            "description": "Jaket Denim Pria Klasik berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 250000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1495105787522-5334e3ffa0ef?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": false
+        },
+        {
+            "id": 9,
+            "category_id": 3,
+            "name": "Jaket Bomber Navy",
+            "slug": "jaket-bomber-navy",
+            "description": "Jaket Bomber Navy berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 220000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1591047139829-d91aecb6caea?w=600&q=80",
+            "is_best_seller": false,
+            "is_new_arrival": true
+        },
+        {
+            "id": 10,
+            "category_id": 3,
+            "name": "Hoodie Polos Fleece Tebal",
+            "slug": "hoodie-polos-fleece-tebal",
+            "description": "Hoodie Polos Fleece Tebal berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 175000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1556821840-3a63f95609a7?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": true
+        },
+        {
+            "id": 11,
+            "category_id": 4,
+            "name": "Celana Chino Slim Fit Khaki",
+            "slug": "celana-chino-slim-fit-khaki",
+            "description": "Celana Chino Slim Fit Khaki berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 160000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1473966968600-fa801b1c7a18?w=600&q=80",
+            "is_best_seller": true,
+            "is_new_arrival": false
+        },
+        {
+            "id": 12,
+            "category_id": 4,
+            "name": "Celana Jeans Regular Fit",
+            "slug": "celana-jeans-regular-fit",
+            "description": "Celana Jeans Regular Fit berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 195000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1542272604-787c3835535d?w=600&q=80",
+            "is_best_seller": false,
+            "is_new_arrival": true
+        },
+        {
+            "id": 13,
+            "category_id": 4,
+            "name": "Celana Cargo Pria Outdoor",
+            "slug": "celana-cargo-pria-outdoor",
+            "description": "Celana Cargo Pria Outdoor berkualitas tinggi dan nyaman dipakai sehari-hari. Desain modern cocok untuk berbagai kegiatan pria masa kini. Terbuat dari bahan pilihan terbaik.",
+            "price": 210000,
+            "image_url": "https:\/\/images.unsplash.com\/photo-1555689502-c4b22d76c56f?w=600&q=80",
+            "is_best_seller": false,
+            "is_new_arrival": false
+        }
+    ]
+}
